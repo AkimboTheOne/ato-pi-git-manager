@@ -1,5 +1,5 @@
 interface:
   display_name: "GitMan: publicar release"
-  short_description: "Valida y publica tags y releases."
+  short_description: "Publica desde el SHA integrado."
 policy:
   allow_implicit_invocation: true

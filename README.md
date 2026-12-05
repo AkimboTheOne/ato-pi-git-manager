@@ -24,6 +24,7 @@ La marca ATO aparece solo como autoría técnica; GitMan es el nombre visible de
 - `ato-git-pr-preparacion`: preparación y publicación de pull requests.
 - `ato-git-pr-merge`: integración de un pull request después de verificar el dictamen integral vigente y las aprobaciones requeridas.
 - `ato-git-release-publicacion`: preparación y publicación de releases.
+- `ato-git-release-post-merge`: coordina la publicación de un cambio integrado sin cambiar la rama activa.
 - `ato-git-review-gobernado`: revisión integral que publica hallazgos o el dictamen sin hallazgos en el pull request; su resultado registrado es requisito para los gates de merge y release de GitMan.
 - `ato-git-pr-hallazgos`: recupera y prioriza hallazgos; puede corregirlos, actualizar el PR, resolver sus hilos y solicitar una nueva revisión integral.
 - `ato-git-review-parcial`: revisión de solo lectura con alcance acotado.
@@ -42,6 +43,24 @@ La marca ATO aparece solo como autoría técnica; GitMan es el nombre visible de
 El instalador crea un enlace simbólico en `~/.codex/plugins/`, agrega o actualiza la entrada del plugin en `~/.agents/plugins/marketplace.json` y lo instala con `codex plugin add ato-git-man@personal` si encuentra Codex CLI. Si solo está disponible la aplicación de escritorio, prepara el marketplace personal para que puedas instalarlo desde el directorio de Plugins.
 
 Usa `./scripts/install.sh --dry-run` para previsualizar los cambios o `--no-cli` para registrar el origen local sin llamar a Codex CLI. El instalador se puede repetir: conserva las demás entradas del marketplace y se niega a reemplazar una carpeta real o un enlace simbólico que apunte a otro origen.
+
+## Validar skills
+
+El validador oficial `quick_validate.py` de Skill Creator pertenece al entorno de Codex y no se distribuye con GitMan. Para ejecutarlo con sus dependencias aisladas del Python del sistema:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+```
+
+Localiza `quick_validate.py` en la instalación de Skill Creator del host y pásale su ruta con `SKILL_CREATOR_VALIDATOR_PATH`:
+
+```bash
+export SKILL_CREATOR_VALIDATOR_PATH="/ruta/al/skill-creator/scripts/quick_validate.py"
+.venv/bin/python "$SKILL_CREATOR_VALIDATOR_PATH" skills/ato-git-release-post-merge
+```
+
+Usa `.venv/bin/python` para el validador; invocarlo con el Python global no verá PyYAML instalado en este entorno. Estas dependencias son solo para desarrollo y no las necesita `scripts/install.sh`.
 
 ## Invocar
 
