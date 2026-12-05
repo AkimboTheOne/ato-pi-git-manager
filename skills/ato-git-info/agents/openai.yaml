@@ -1,5 +1,5 @@
 interface:
-  display_name: "GitMan: información y enrutamiento"
-  short_description: "Enruta tareas y describe capacidades."
+  display_name: "ATO Git: info plugin"
+  short_description: "Enruta e informa capacidades."
 policy:
   allow_implicit_invocation: true

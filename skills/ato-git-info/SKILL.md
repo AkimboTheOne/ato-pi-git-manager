@@ -1,6 +1,6 @@
 ---
 name: ato-git-info
-description: Interpreta solicitudes generales de Git y GitHub y las enruta a la skill adecuada; también informa las capacidades del plugin. Úsala como punto de entrada para tareas generales o consultas sobre GitMan.
+description: Punto de entrada para interpretar y enrutar solicitudes Git/GitHub a la skill adecuada; también informa las capacidades y skills disponibles del plugin.
 ---
 
 # Entrada de inferencia e información del plugin

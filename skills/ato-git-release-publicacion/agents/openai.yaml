@@ -1,5 +1,5 @@
 interface:
-  display_name: "GitMan: publicar release"
-  short_description: "Valida y publica tags y releases."
+  display_name: "ATO Git: publicar release"
+  short_description: "Valida y publica tag y release."
 policy:
   allow_implicit_invocation: true

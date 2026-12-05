@@ -1,5 +1,5 @@
 interface:
-  display_name: "GitMan: commit local"
-  short_description: "Propone y confirma commits locales."
+  display_name: "ATO Git: commit local"
+  short_description: "Confirma commits locales."
 policy:
   allow_implicit_invocation: true

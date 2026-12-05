@@ -1,6 +1,6 @@
-# GitMan
+# ATO Gestor de Git
 
-Plugin local de Codex, desarrollado por ATO, con flujos reutilizables para Git, GitHub CLI (`gh`) y herramientas GitHub conectadas.
+Plugin local de Codex con flujos reutilizables para Git, GitHub CLI (`gh`) y herramientas GitHub conectadas.
 
 Las skills usan comandos de terminal estándar, principalmente `git` para el repositorio local y `gh` para GitHub CLI. Cuando la aplicación nativa `$github` está conectada, también pueden usarla para las operaciones remotas que ofrece.
 
@@ -8,7 +8,7 @@ Las skills usan comandos de terminal estándar, principalmente `git` para el rep
 
 Este repositorio usa SemVer. `VERSION` en la raíz es la fuente autoritativa para el software y el plugin: `plugin.json` y `.codex-plugin/plugin.json` deben tener exactamente el mismo valor. Los releases usan `main` como única rama normal, el tag `v<VERSION>` (por ejemplo, `v0.2.0`) y el paquete de release definido por el proyecto, vinculados al commit validado. Actualiza la versión al preparar el PR que consolida el cambio, según su impacto; la publicación no selecciona otra versión ni requiere backport.
 
-La marca ATO aparece solo como autoría técnica; GitMan es el nombre visible del producto. La carpeta del repositorio puede conservar el nombre `ato-pi-git-manager`; el identificador técnico del plugin es `ato-git-man`. Todas las skills incluidas usan el prefijo `ato-git-`.
+La carpeta del repositorio puede conservar el nombre `ato-pi-git-manager`; el nombre técnico del plugin es `ato-git-man`. Todas las skills incluidas usan el prefijo `ato-git-`.
 
 ## Skills
 

@@ -1,6 +1,6 @@
 ---
 name: ato-git-review-gobernado
-description: Revisa de forma integral y de solo lectura los cambios asociados a un pull request. Úsala cuando se solicite revisar un PR completo.
+description: Realiza una revisión integral y de solo lectura de cambios asociados a un pull request. Úsala cuando se solicite revisar un PR completo o se invoque $ato-git-review-gobernado.
 ---
 
 # Revisión integral de pull request

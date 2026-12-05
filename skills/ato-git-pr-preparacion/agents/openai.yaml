@@ -1,5 +1,5 @@
 interface:
-  display_name: "GitMan: preparar pull request"
+  display_name: "ATO Git: preparar PR"
   short_description: "Prepara y publica pull requests."
 policy:
   allow_implicit_invocation: true
