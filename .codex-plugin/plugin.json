@@ -9,7 +9,7 @@
     "shortDescription": "Flujos de Git y GitHub"
   },
   "name": "ato-git-man",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Flujos especializados para trabajar con repositorios Git locales y remotos mediante Git, GitHub CLI y herramientas GitHub conectadas.",
   "author": {
     "name": "ATO"

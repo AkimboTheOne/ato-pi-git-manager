@@ -5,7 +5,7 @@ description: Prepara un commit local y solicita confirmación antes de crearlo. 
 
 # Crear un commit local
 
-Prepara un commit local de los cambios solicitados. Genera un asunto y, si ayuda, un cuerpo que resuma el cambio según el diff real y las convenciones del repositorio. Usa Conventional Commits cuando sea compatible con el estilo documentado; clasifica como `feat` solo si el cambio añade funcionalidad. Una petición explícita de crear el commit autoriza el commit local sin aprobación adicional del mensaje.
+Prepara un commit local de los cambios solicitados o que una skill de flujo superior necesite confirmar para completar la tarea autorizada. Genera un asunto y, si ayuda, un cuerpo que resuma el cambio según el diff real y las convenciones del repositorio. Usa Conventional Commits cuando sea compatible con el estilo documentado; clasifica como `feat` solo si el cambio añade funcionalidad. No pidas aprobación adicional del mensaje.
 
 ## Procedimiento
 

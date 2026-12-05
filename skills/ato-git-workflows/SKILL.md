@@ -7,7 +7,7 @@ description: Guía tareas habituales de Git y GitHub que no cubre una skill espe
 
 Ayuda a la persona a trabajar de forma coherente con repositorios Git locales y sus remotos de GitHub. Da prioridad al repositorio y la rama seleccionados en el espacio de trabajo. Usa comandos estándar en terminal, especialmente `git` para el estado local y `gh` para operaciones de GitHub CLI. Para datos y acciones remotos, también puedes usar la aplicación conectada `$github` cuando esté disponible y admita la operación. Aclara el repositorio, la rama y el destino cuando una ambigüedad pueda afectar el resultado.
 
-No pidas confirmación adicional para una acción local, acotada y reversible cuando la solicitud ya la autorice. Una invocación directa de una skill de acción autoriza su operación local principal; no autoriza por sí sola una publicación remota. Una solicitud explícita de crear un PR o publicar un release autoriza sus pasos remotos necesarios si el destino está claro. Detente ante acciones destructivas, riesgo de perder trabajo o destinos ambiguos.
+La confirmación depende del riesgo y del alcance, no de si la acción es local o remota. Una invocación directa de una skill de acción autoriza la operación que esa skill anuncia, incluidos sus efectos remotos ordinarios, si el destino está claro. No pidas una segunda aprobación para push o creación/actualización de PR durante la preparación de un PR. Reserva la aprobación explícita para operaciones críticas o destructivas, como merge, force-push, reescritura de historial publicado, borrado o sobrescritura. Aclara solo destinos o alcances que no puedan deducirse con seguridad.
 
 Codex es el host principal y esta skill contiene el flujo canónico. Mantén opcionales las instrucciones específicas de cada host. Lee [la guía para adaptar e implementar el plugin en otros hosts y tipos de agentes](references/adaptacion-hosts-agentes.md) cuando la persona pida implementarlo o usarlo fuera de Codex, incluidos modelos locales servidos mediante Ollama.
 
@@ -44,8 +44,8 @@ Si no conoces la sintaxis de la CLI o las opciones instaladas, consulta `git <co
 - Revisa `git status` antes de cualquier operación que pueda sobrescribir, descartar o reescribir trabajo.
 - Conserva los cambios de la persona que no estén relacionados. No uses `git reset --hard`, `git clean -fd`, checkout forzado ni comandos destructivos equivalentes, salvo que la persona solicite explícitamente ese resultado.
 - No reescribas historial publicado ni hagas force-push salvo que la persona lo solicite. Si el force-push fue solicitado y corresponde, prefiere `--force-with-lease` a `--force`.
-- Antes de un commit, inspecciona el diff preparado con `git diff --cached`. Prepara solo los archivos relacionados con el cambio solicitado; no crees commits solo porque haya cambios.
-- Antes de merge, rebase, cherry-pick, borrar ramas, hacer push, crear un PR o modificar un remoto, indica el destino y el efecto esperado cuando la solicitud no los deje claros.
+- Antes de un commit, inspecciona el diff preparado con `git diff --cached`. Prepara solo los archivos relacionados con el cambio solicitado; no crees commits solo porque haya cambios, salvo cuando una skill de flujo solicitada como preparar un PR los necesite para completar esa tarea.
+- Antes de merge, rebase, cherry-pick, borrar ramas o modificar un remoto, aclara el destino solo si no queda claro por la solicitud. El merge requiere una instrucción explícita; un PR solicitado permite el push y la creación/actualización necesarios, sin aprobación redundante.
 - Si aparecen conflictos, inspecciónalos e informa las rutas afectadas. No elijas una versión ni descartes contenido sin indicación de la persona.
 - No expongas credenciales, tokens, claves privadas ni URL de remotos que contengan credenciales.
 
@@ -70,7 +70,7 @@ Cuando la persona pida crear una rama de trabajo y conservar en ella los cambios
 ### Sincronizar una rama
 
 1. Inspecciona la rama actual, el árbol de trabajo, el upstream y los commits recientes.
-2. Confirma si la persona quiere hacer fetch, pull, push o reconciliar divergencias; no trates estas acciones como equivalentes.
+2. Ejecuta la operación pedida (fetch, pull, push o reconciliación); no las trates como equivalentes. Si no se especificó cuál y la diferencia afecta el resultado, aclara la intención antes de actuar.
 3. Haz fetch antes de depender del estado de una rama remota cuando sea necesario.
 4. Comprueba cuántos commits hay por delante o por detrás e informa cualquier divergencia antes de elegir merge o rebase si la persona no especificó cuál.
 5. Haz push solo al remoto y la rama previstos. Informa el commit o estado remoto resultante.
