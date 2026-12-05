@@ -1,0 +1,31 @@
+# Guía de desarrollo de ATO Gestor de Git
+
+## Gobernanza de las skills incluidas
+
+- `$ato-ai-skill-governance` rige todas las skills de este plugin, incluida `ato-git-workflows` y cualquier skill futura.
+- Antes de planificar la creación, revisión o cambio de comportamiento de una skill incluida, invoca la skill de gobernanza y sigue sus pasos pertinentes de decisión y validación.
+- Si `$ato-ai-skill-governance` no está disponible, pausa el trabajo sobre skills hasta tenerla disponible; no la reemplaces por un proceso sin revisar.
+- Cada skill gobernada debe tener un archivo `VERSION` en su directorio con una versión Semantic Version válida.
+- Usa el prefijo `ato-git-` en el nombre de cada skill incluida y en su directorio.
+- Mantén cada `SKILL.md` centrado en su flujo. Usa referencias solo cuando reduzcan la carga o aíslen instrucciones condicionales.
+
+## Coherencia del plugin
+
+- Mantén sincronizados el nombre y la versión de `plugin.json` y `.codex-plugin/plugin.json`.
+- Mantén independiente el nombre del directorio del repositorio y el nombre técnico del plugin.
+- Después de cambiar archivos del plugin, actualiza la instalación local de Codex mediante `scripts/install.sh`.
+
+## Entrada de inferencia para Git
+
+- `$ato-git-info` es el punto de entrada para interpretar y enrutar solicitudes generales de Git/GitHub a la skill especializada correspondiente.
+- Si la persona invoca directamente una skill especializada, sigue esa skill sin pasar primero por `$ato-git-info`.
+- `$ato-git-info` clasifica y enruta; las operaciones y sus validaciones corresponden a la skill de destino. Si ninguna skill cubre la solicitud, deriva a `$ato-git-workflows`.
+
+## SemVer del proyecto
+
+- Este repositorio adopta SemVer. La única fuente autoritativa de versión del software y del plugin es `VERSION` en la raíz.
+- Mantén `plugin.json` y `.codex-plugin/plugin.json` exactamente sincronizados con `VERSION`.
+- Al preparar el PR que consolida un cambio, usa `$ato-git-semver-validacion` para inferir el incremento por su impacto semántico y actualiza `VERSION` y ambos manifiestos en el mismo cambio.
+- El tag de release debe ser `v<VERSION>` y apuntar al commit integrado que contiene esa versión. No publiques un tag con otra versión ni muevas un tag existente.
+- Para este proyecto, `main` es la única rama normal de integración y publicación; no crees ramas `release/*` ni hagas backports como parte del flujo estándar. Publica el tag y el paquete de release definido por el proyecto desde el commit validado en `main`.
+- No incrementes la versión por cambios que no se consolidan como release, salvo que la política SemVer inferida y el alcance del PR indiquen lo contrario.

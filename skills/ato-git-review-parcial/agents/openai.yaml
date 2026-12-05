@@ -1,0 +1,5 @@
+interface:
+  display_name: "ATO Git: revisión parcial"
+  short_description: "Revisa un alcance concreto."
+policy:
+  allow_implicit_invocation: true

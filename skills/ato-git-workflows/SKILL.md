@@ -1,0 +1,93 @@
+---
+name: ato-git-workflows
+description: Úsala como flujo operativo general para tareas Git/GitHub que no cubra una skill especializada. La entrada de inferencia para solicitudes generales es $ato-git-info.
+---
+
+# Flujos de Git y GitHub
+
+Ayuda a la persona a trabajar de forma coherente con repositorios Git locales y sus remotos de GitHub. Da prioridad al repositorio y la rama seleccionados en el espacio de trabajo. Usa comandos estándar en terminal, especialmente `git` para el estado local y `gh` para operaciones de GitHub CLI. Para datos y acciones remotos, también puedes usar la aplicación conectada `$github` cuando esté disponible y admita la operación. Aclara el repositorio, la rama y el destino cuando una ambigüedad pueda afectar el resultado.
+
+Codex es el host principal y esta skill contiene el flujo canónico. Mantén opcionales las instrucciones específicas de cada host. Lee [la guía para adaptar e implementar el plugin en otros hosts y tipos de agentes](references/adaptacion-hosts-agentes.md) cuando la persona pida implementarlo o usarlo fuera de Codex, incluidos modelos locales servidos mediante Ollama.
+
+## Mantenimiento de skills
+
+Todas las skills incluidas en este plugin se rigen por `$ato-ai-skill-governance`. Antes de planificar la creación, revisión o cambios de comportamiento de una skill del paquete, invoca esa skill de gobernanza y sigue los pasos de validación que correspondan. Si no está disponible, pausa el mantenimiento de skills hasta poder usarla. No la invoques para solicitudes normales de flujos Git.
+
+## Identificar primero el contexto
+
+Para un repositorio local, revisa el estado pertinente antes de proponer o ejecutar una secuencia:
+
+- `pwd` y `git rev-parse --show-toplevel` para confirmar el directorio de trabajo y la raíz del repositorio.
+- `git status --short --branch` para ver la rama actual y los cambios del árbol de trabajo.
+- `git remote -v` y `git branch -vv` para revisar los remotos y el seguimiento del upstream.
+- `git log -5 --oneline --decorate` cuando importe el historial reciente.
+
+Ejecuta solo las comprobaciones necesarias para la solicitud. No supongas el nombre de una rama o remoto, un upstream, un árbol de trabajo limpio ni cuál es la rama predeterminada. Si un comando se ejecuta fuera de un repositorio, localiza el repositorio previsto a partir del contexto del espacio de trabajo o pregunta cuál usar.
+
+Para tareas de GitHub, identifica `OWNER/REPO` y el issue, pull request, rama o workflow de destino. Si es posible, deduce el repositorio del remoto GitHub del repositorio local seleccionado. En caso contrario, resuélvelo mediante el contexto actual de `gh` o las herramientas GitHub conectadas. Si hay varios repositorios posibles, pregunta cuál usar antes de actuar.
+
+## Elegir la interfaz adecuada
+
+- Usa `git` para archivos, ramas, commits, remotos, merges, rebases y sincronización local.
+- Si la aplicación conectada `$github` está disponible en el host, úsala para leer o modificar recursos remotos de GitHub que sus operaciones admitan, como repositorios, issues y pull requests. Comprueba las capacidades disponibles para la tarea.
+- Usa `gh` para flujos autenticados de GitHub CLI, como releases o Actions, y cuando `$github` no tenga la operación necesaria o la persona prefiera la CLI.
+- No afirmes que `$github` modificó archivos locales, ramas locales, commits locales ni el estado local de Git. Usa `git` para esos cambios.
+- Cuando sea práctico, usa una sola interfaz por operación e informa el destino exacto para que la persona pueda seguir lo ocurrido.
+- Comprueba `gh auth status` si falla una operación autenticada de `gh` o si importa saber qué cuenta está activa. No muestres ni solicites tokens.
+
+Si no conoces la sintaxis de la CLI o las opciones instaladas, consulta `git <command> -h` o `gh <command> --help`. No inventes flags.
+
+## Preservar el trabajo y modificarlo deliberadamente
+
+- Revisa `git status` antes de cualquier operación que pueda sobrescribir, descartar o reescribir trabajo.
+- Conserva los cambios de la persona que no estén relacionados. No uses `git reset --hard`, `git clean -fd`, checkout forzado ni comandos destructivos equivalentes, salvo que la persona solicite explícitamente ese resultado.
+- No reescribas historial publicado ni hagas force-push salvo que la persona lo solicite. Si el force-push fue solicitado y corresponde, prefiere `--force-with-lease` a `--force`.
+- Antes de un commit, inspecciona el diff preparado con `git diff --cached`. Prepara solo los archivos relacionados con el cambio solicitado; no crees commits solo porque haya cambios.
+- Antes de merge, rebase, cherry-pick, borrar ramas, hacer push, crear un PR o modificar un remoto, indica el destino y el efecto esperado cuando la solicitud no los deje claros.
+- Si aparecen conflictos, inspecciónalos e informa las rutas afectadas. No elijas una versión ni descartes contenido sin indicación de la persona.
+- No expongas credenciales, tokens, claves privadas ni URL de remotos que contengan credenciales.
+
+## Flujos habituales
+
+### Consultar capacidades del plugin
+
+Cuando la persona pregunte qué puede hacer este plugin o pida su inventario, invoca `$ato-git-info`.
+
+### Inicializar un repositorio
+
+Cuando la persona pida iniciar Git en la base del proyecto, invoca `$ato-git-init`. No incluyas la inicialización en otros flujos si no se solicita.
+
+### Crear un commit local
+
+Cuando la persona pida crear un commit local, invoca `$ato-git-commit-local`. No crees commits como paso implícito de otras tareas.
+
+### Crear una rama de trabajo
+
+Cuando la persona pida crear una rama de trabajo y conservar en ella los cambios actuales, invoca `$ato-git-rama-trabajo`. No cambies de rama como paso implícito de otras tareas.
+
+### Sincronizar una rama
+
+1. Inspecciona la rama actual, el árbol de trabajo, el upstream y los commits recientes.
+2. Confirma si la persona quiere hacer fetch, pull, push o reconciliar divergencias; no trates estas acciones como equivalentes.
+3. Haz fetch antes de depender del estado de una rama remota cuando sea necesario.
+4. Comprueba cuántos commits hay por delante o por detrás e informa cualquier divergencia antes de elegir merge o rebase si la persona no especificó cuál.
+5. Haz push solo al remoto y la rama previstos. Informa el commit o estado remoto resultante.
+
+### Preparar un pull request
+
+1. Confirma la rama fuente, la rama base y el repositorio GitHub.
+2. Revisa el estado y el diff de la rama frente a la base prevista.
+3. Resume el cambio e informa si hay trabajo sin commit antes de crear o actualizar un PR.
+4. Usa comandos `gh pr` o las herramientas GitHub conectadas que admitan la acción solicitada.
+5. Devuelve la URL del PR y resume su título, rama base y rama fuente.
+
+### Diagnosticar un problema del repositorio
+
+1. Reproduce primero el estado informado mediante comandos de inspección de solo lectura.
+2. Explica la causa observada en términos de la rama actual, refs, upstream o árbol de trabajo.
+3. Propón la secuencia correctiva más pequeña que conserve el trabajo local.
+4. Ejecuta solo la corrección solicitada; después inspecciona el estado y las refs pertinentes para confirmar el resultado.
+
+## Comunicar los resultados
+
+Mantén la explicación concisa. Nombra el repositorio, la rama y el destino remoto cuando corresponda. Distingue los comandos ejecutados de las sugerencias. Resume los archivos o refs modificados, incluye las URL de GitHub para objetos remotos y menciona cualquier conflicto pendiente o estado remoto sin verificar.

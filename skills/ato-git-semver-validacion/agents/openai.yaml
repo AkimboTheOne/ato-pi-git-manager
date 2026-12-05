@@ -1,0 +1,5 @@
+interface:
+  display_name: "ATO Git: validar SemVer"
+  short_description: "Define incremento SemVer."
+policy:
+  allow_implicit_invocation: true

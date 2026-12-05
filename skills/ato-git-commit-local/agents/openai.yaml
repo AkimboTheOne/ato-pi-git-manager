@@ -1,0 +1,5 @@
+interface:
+  display_name: "ATO Git: commit local"
+  short_description: "Confirma commits locales."
+policy:
+  allow_implicit_invocation: true

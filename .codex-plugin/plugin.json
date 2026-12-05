@@ -1,0 +1,24 @@
+{
+  "interface": {
+    "capabilities": [],
+    "category": "Productivity",
+    "defaultPrompt": "Ayúdame a trabajar con este repositorio Git y su remoto de GitHub.",
+    "developerName": "ATO",
+    "displayName": "ATO Gestor de Git",
+    "longDescription": "Guías reutilizables para revisar y administrar repositorios locales y sus repositorios GitHub mediante Git, GitHub CLI y herramientas GitHub conectadas.",
+    "shortDescription": "Flujos de Git y GitHub"
+  },
+  "name": "ato-git-man",
+  "version": "0.10.0",
+  "description": "Guía persistente para trabajar con repositorios Git locales, GitHub CLI y herramientas GitHub conectadas.",
+  "author": {
+    "name": "ATO"
+  },
+  "keywords": [
+    "git",
+    "github",
+    "gh",
+    "repositorios"
+  ],
+  "skills": "./skills"
+}
