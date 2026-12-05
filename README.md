@@ -4,6 +4,10 @@ Plugin local de Codex, desarrollado por ATO, con flujos reutilizables para Git, 
 
 Las skills usan comandos de terminal estándar, principalmente `git` para el repositorio local y `gh` para GitHub CLI. Cuando la aplicación nativa `$github` está conectada, también pueden usarla para las operaciones remotas que ofrece.
 
+## Alcance de las reglas
+
+GitMan se puede usar en otros repositorios Git y GitHub, pero sus flujos se adaptan a las reglas de cada proyecto. En cada repositorio objetivo, sigue sus `AGENTS.md`, políticas y convenciones documentadas. Las reglas descritas aquí sobre `main`, ramas, SemVer, tags e instalación corresponden al desarrollo y publicación de GitMan; no se aplican automáticamente a los repositorios donde se use el plugin.
+
 ## Versionado del proyecto
 
 Este repositorio usa SemVer. `VERSION` en la raíz es la fuente autoritativa para el software y el plugin: `plugin.json` y `.codex-plugin/plugin.json` deben tener exactamente el mismo valor. Los releases usan `main` como única rama normal, el tag `v<VERSION>` (por ejemplo, `v0.2.0`) y el paquete de release definido por el proyecto, vinculados al commit validado. Actualiza la versión al preparar el PR que consolida el cambio, según su impacto; la publicación no selecciona otra versión ni requiere backport.
