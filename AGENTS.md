@@ -1,5 +1,7 @@
 # Guía de desarrollo de GitMan
 
+Esta guía rige el desarrollo de este repositorio GitMan. No es una política general para otros repositorios donde se use el plugin; allí se deben seguir las instrucciones y convenciones del proyecto objetivo.
+
 ## Identidad y nombramiento
 
 - Usa **GitMan** como nombre visible principal del plugin; conserva **ATO** en los campos de autoría/desarrollador y en referencias institucionales que lo requieran.

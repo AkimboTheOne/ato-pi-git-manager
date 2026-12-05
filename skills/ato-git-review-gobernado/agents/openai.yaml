@@ -1,5 +1,5 @@
 interface:
   display_name: "GitMan: revisión integral"
-  short_description: "Revisa el diff completo de un pull request."
+  short_description: "Revisa y deja dictamen en el PR."
 policy:
   allow_implicit_invocation: true

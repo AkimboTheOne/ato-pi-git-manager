@@ -1,0 +1,5 @@
+interface:
+  display_name: "GitMan: mergear pull request"
+  short_description: "Mergea PRs revisados y aprobados."
+policy:
+  allow_implicit_invocation: true
