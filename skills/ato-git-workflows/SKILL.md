@@ -1,11 +1,13 @@
 ---
 name: ato-git-workflows
-description: Úsala como flujo operativo general para tareas Git/GitHub que no cubra una skill especializada. La entrada de inferencia para solicitudes generales es $ato-git-info.
+description: Guía tareas habituales de Git y GitHub que no cubre una skill especializada. Úsala cuando la persona solicite un flujo general; para enrutar solicitudes, usa $ato-git-info.
 ---
 
 # Flujos de Git y GitHub
 
 Ayuda a la persona a trabajar de forma coherente con repositorios Git locales y sus remotos de GitHub. Da prioridad al repositorio y la rama seleccionados en el espacio de trabajo. Usa comandos estándar en terminal, especialmente `git` para el estado local y `gh` para operaciones de GitHub CLI. Para datos y acciones remotos, también puedes usar la aplicación conectada `$github` cuando esté disponible y admita la operación. Aclara el repositorio, la rama y el destino cuando una ambigüedad pueda afectar el resultado.
+
+No pidas confirmación adicional para una acción local, acotada y reversible cuando la solicitud ya la autorice. Una invocación directa de una skill de acción autoriza su operación local principal; no autoriza por sí sola una publicación remota. Una solicitud explícita de crear un PR o publicar un release autoriza sus pasos remotos necesarios si el destino está claro. Detente ante acciones destructivas, riesgo de perder trabajo o destinos ambiguos.
 
 Codex es el host principal y esta skill contiene el flujo canónico. Mantén opcionales las instrucciones específicas de cada host. Lee [la guía para adaptar e implementar el plugin en otros hosts y tipos de agentes](references/adaptacion-hosts-agentes.md) cuando la persona pida implementarlo o usarlo fuera de Codex, incluidos modelos locales servidos mediante Ollama.
 

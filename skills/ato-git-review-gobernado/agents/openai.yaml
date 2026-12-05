@@ -1,5 +1,5 @@
 interface:
-  display_name: "ATO Git: revisión integral"
-  short_description: "Revisa el diff completo de un PR."
+  display_name: "GitMan: revisión integral"
+  short_description: "Revisa el diff completo de un pull request."
 policy:
   allow_implicit_invocation: true

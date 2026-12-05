@@ -1,5 +1,5 @@
 interface:
-  display_name: "ATO Git: init repo"
-  short_description: "Inicializa Git si falta."
+  display_name: "GitMan: inicializar repositorio"
+  short_description: "Inicializa Git si el repositorio falta."
 policy:
   allow_implicit_invocation: true

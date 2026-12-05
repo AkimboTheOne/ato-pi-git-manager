@@ -1,6 +1,6 @@
 ---
 name: ato-git-semver-validacion
-description: Úsala cuando un repositorio de código use SemVer y se necesite inferir o validar el incremento de versión de un cambio, especialmente al preparar un pull request o un release.
+description: Infiere y valida el incremento de versión según Semantic Versioning y la política del proyecto. Úsala al preparar un pull request o release en un repositorio que adopta SemVer.
 ---
 
 # Inferir y validar SemVer
@@ -15,7 +15,7 @@ Determina si el proyecto usa Semantic Versioning y valida la versión actual y e
 3. No asumas que existe un archivo llamado `VERSION`, que el tag lleva prefijo `v` ni que todas las partes del repositorio comparten una única versión. Sigue la convención documentada.
 4. Si el proyecto usa otra política, no fuerces SemVer; deriva la comprobación a la política del proyecto. Si no hay política clara o hay varias fuentes de versión en conflicto, informa la ambigüedad y solicita una decisión.
 
-Cuando el proyecto documente una versión central sincronizada, valida todas las representaciones requeridas contra esa fuente. Para un PR, infiere y actualiza la versión en la fuente y artefactos sincronizados que indique su política; para un release, valida la versión ya integrada y el tag esperado, sin elegir otro incremento.
+Cuando el proyecto documente una versión central sincronizada, valida todas las representaciones requeridas contra esa fuente. Una invocación aislada de esta skill valida y recomienda, pero no edita. Como parte de preparar un PR, infiere y actualiza la versión en la fuente y los artefactos sincronizados que indique la política; no pidas confirmación adicional para ese bump. Para un release, valida la versión ya integrada y el tag esperado, sin elegir otro incremento.
 
 ## Validar el formato SemVer 2.0.0
 
@@ -46,6 +46,6 @@ Parte de la versión autoritativa y aplica las reglas SemVer correspondientes: a
 1. Comprueba que la versión actual y la propuesta cumplen SemVer 2.0.0 y que concuerdan con la fuente de versión y la convención de tags documentadas.
 2. Comprueba los cambios entre la base pertinente y el diff, excluyendo trabajo ajeno al PR o release.
 3. Presenta la versión actual, la propuesta, el nivel de incremento, la evidencia del impacto y cualquier incertidumbre sobre compatibilidad o alcance.
-4. Si se solicitó editar el bump o una skill superior lo requiere como parte de preparar el PR, actualiza solo la fuente de versión autoritativa y confirma el diff. Si solo se solicitó análisis o validación, informa la propuesta sin editar.
+4. Si una skill superior prepara un PR y la política requiere bump, actualiza solo la fuente autoritativa y los artefactos sincronizados y revisa el diff resultante. Si solo se solicitó análisis o validación, informa la propuesta sin editar.
 
 Esta skill no crea commits ni tags, no hace push ni publica releases. La creación de PRs y la publicación siguen bajo las skills y autorizaciones correspondientes.

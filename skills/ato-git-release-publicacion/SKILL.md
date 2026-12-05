@@ -1,6 +1,6 @@
 ---
 name: ato-git-release-publicacion
-description: Publica un release después de integrar y validar una versión en la rama objetivo del proyecto, creando el tag y los paquetes documentados cuando el usuario lo solicita.
+description: Valida y publica un release con la versión integrada, su tag y los paquetes documentados. Úsala cuando la persona solicite publicar una versión ya integrada.
 ---
 
 # Publicar un release
