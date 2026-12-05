@@ -1,0 +1,3 @@
+interface:
+  display_name: "GitMan: release post-merge"
+  short_description: "Coordina releases tras el merge."

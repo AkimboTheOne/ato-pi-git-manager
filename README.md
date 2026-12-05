@@ -24,6 +24,7 @@ La marca ATO aparece solo como autoría técnica; GitMan es el nombre visible de
 - `ato-git-pr-preparacion`: preparación y publicación de pull requests.
 - `ato-git-pr-merge`: integración de un pull request después de verificar el dictamen integral vigente y las aprobaciones requeridas.
 - `ato-git-release-publicacion`: preparación y publicación de releases.
+- `ato-git-release-post-merge`: coordina la publicación de un cambio integrado sin cambiar la rama activa.
 - `ato-git-review-gobernado`: revisión integral que publica hallazgos o el dictamen sin hallazgos en el pull request; su resultado registrado es requisito para los gates de merge y release de GitMan.
 - `ato-git-pr-hallazgos`: recupera y prioriza hallazgos; puede corregirlos, actualizar el PR, resolver sus hilos y solicitar una nueva revisión integral.
 - `ato-git-review-parcial`: revisión de solo lectura con alcance acotado.
