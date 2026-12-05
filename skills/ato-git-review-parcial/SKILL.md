@@ -1,6 +1,6 @@
 ---
 name: ato-git-review-parcial
-description: Revisa de forma acotada un commit, archivos o un aspecto concreto de un cambio Git. Úsala para feedback preliminar; no sustituye una revisión integral de PR.
+description: Revisa de forma acotada un commit, archivos o un aspecto concreto de un cambio Git. Úsala para una revisión preliminar con alcance definido.
 ---
 
 # Revisión parcial de cambios Git

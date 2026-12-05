@@ -4,7 +4,7 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-Instala ATO Gestor de Git en el marketplace personal de Codex del usuario actual.
+Instala GitMan en el marketplace personal de Codex del usuario actual.
 
 Usage: scripts/install.sh [--dry-run] [--no-cli] [--help]
 
@@ -41,7 +41,7 @@ PLUGIN_ROOT=$(CDPATH= cd -P "$(dirname "$0")/.." && pwd)
 HOME_DIR=${HOME:?HOME must be set}
 
 if [ ! -f "$PLUGIN_ROOT/plugin.json" ] || [ ! -f "$PLUGIN_ROOT/.codex-plugin/plugin.json" ]; then
-  printf 'Error: ejecuta este script desde una copia completa de ATO Gestor de Git.\n' >&2
+  printf 'Error: ejecuta este script desde una copia completa de GitMan.\n' >&2
   exit 1
 fi
 

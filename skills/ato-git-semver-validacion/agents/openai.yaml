@@ -1,5 +1,5 @@
 interface:
-  display_name: "ATO Git: validar SemVer"
-  short_description: "Define incremento SemVer."
+  display_name: "GitMan: validar SemVer"
+  short_description: "Infiere y valida versiones SemVer."
 policy:
   allow_implicit_invocation: true
