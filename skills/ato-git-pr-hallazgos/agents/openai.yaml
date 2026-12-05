@@ -1,0 +1,3 @@
+interface:
+  display_name: "GitMan: hallazgos del PR"
+  short_description: "Recupera y corrige hallazgos de PR."

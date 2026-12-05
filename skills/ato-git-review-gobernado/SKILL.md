@@ -5,6 +5,8 @@ description: Revisa integralmente un pull request y publica hallazgos o el dicta
 
 # Revisión integral y dictamen de pull request
 
+Conserva activa la rama fuente del PR durante la revisión y al terminar. No cambies a la rama base como paso implícito mientras el PR siga abierto.
+
 Para cada invocación:
 
 1. Lee las instrucciones `AGENTS.md` aplicables al repositorio y cualquier criterio de revisión documentado. Usa `$ato-ai-skill-governance` cuando esté disponible y resulte pertinente; no asumas una ruta local fija.

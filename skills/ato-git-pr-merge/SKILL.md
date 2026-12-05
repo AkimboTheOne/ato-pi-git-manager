@@ -5,6 +5,8 @@ description: Integra en la rama base un pull request preparado y revisado, tras 
 
 # Mergear un pull request revisado
 
+No cambies de rama automáticamente durante ni después del merge. Deja el contexto local en la rama que estaba activa al iniciar la operación; cambiar a la rama base requiere una solicitud explícita.
+
 Esta skill completa el flujo posterior a `$ato-git-pr-preparacion` y `$ato-git-review-gobernado`. La solicitud explícita de merge autoriza integrar el PR identificado; no autoriza omitir requisitos del repositorio ni sortear protecciones.
 
 1. Identifica el PR por URL, número o contexto inequívoco. Usa `$github` si está disponible para consultar el PR; si no, usa `gh pr view NUMERO` y las operaciones `gh pr` correspondientes. Confirma repositorio, estado abierto, rama base, rama fuente y SHA actual de la cabeza. Si falta contexto para identificar un único PR, pregunta antes de actuar.

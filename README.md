@@ -22,8 +22,10 @@ La marca ATO aparece solo como autoría técnica; GitMan es el nombre visible de
 - `ato-git-init`: valida si la base del proyecto ya pertenece a un repositorio Git e inicializa uno local si falta.
 - `ato-git-workflows`: flujos habituales de Git, `gh` y GitHub.
 - `ato-git-pr-preparacion`: preparación y publicación de pull requests.
+- `ato-git-pr-merge`: integración de un pull request después de verificar el dictamen integral vigente y las aprobaciones requeridas.
 - `ato-git-release-publicacion`: preparación y publicación de releases.
 - `ato-git-review-gobernado`: revisión integral que publica hallazgos o el dictamen sin hallazgos en el pull request; su resultado registrado es requisito para los gates de merge y release de GitMan.
+- `ato-git-pr-hallazgos`: recupera observaciones registradas en un PR y prepara un plan priorizado de remediación.
 - `ato-git-review-parcial`: revisión de solo lectura con alcance acotado.
 - `ato-git-semver-validacion`: inferencia y validación SemVer para cambios del repositorio.
 
