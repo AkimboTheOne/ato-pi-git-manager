@@ -44,6 +44,24 @@ El instalador crea un enlace simbólico en `~/.codex/plugins/`, agrega o actuali
 
 Usa `./scripts/install.sh --dry-run` para previsualizar los cambios o `--no-cli` para registrar el origen local sin llamar a Codex CLI. El instalador se puede repetir: conserva las demás entradas del marketplace y se niega a reemplazar una carpeta real o un enlace simbólico que apunte a otro origen.
 
+## Validar skills
+
+El validador oficial `quick_validate.py` de Skill Creator pertenece al entorno de Codex y no se distribuye con GitMan. Para ejecutarlo con sus dependencias aisladas del Python del sistema:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+```
+
+Localiza `quick_validate.py` en la instalación de Skill Creator del host y pásale su ruta con `SKILL_CREATOR_VALIDATOR_PATH`:
+
+```bash
+export SKILL_CREATOR_VALIDATOR_PATH="/ruta/al/skill-creator/scripts/quick_validate.py"
+.venv/bin/python "$SKILL_CREATOR_VALIDATOR_PATH" skills/ato-git-release-post-merge
+```
+
+Usa `.venv/bin/python` para el validador; invocarlo con el Python global no verá PyYAML instalado en este entorno. Estas dependencias son solo para desarrollo y no las necesita `scripts/install.sh`.
+
 ## Invocar
 
 En Codex, usa `$ato-git-info` como punto de entrada para describir una tarea Git/GitHub general; para una operación especializada también puedes invocar directamente su skill, como `$ato-git-commit-local`. La skill `ato-git-workflows` contiene la guía canónica y opcional para implementar y usar el plugin en otros hosts o tipos de agentes, incluidos los que ejecutan modelos mediante Ollama.
