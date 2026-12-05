@@ -1,0 +1,5 @@
+interface:
+  display_name: "ATO Git: rama de trabajo"
+  short_description: "Crea ramas con contexto claro."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+interface:
+  display_name: "ATO Git: info plugin"
+  short_description: "Enruta e informa capacidades."
+policy:
+  allow_implicit_invocation: true
