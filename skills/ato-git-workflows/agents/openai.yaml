@@ -1,5 +1,5 @@
 interface:
-  display_name: "ATO Git: flujos generales"
-  short_description: "Orienta flujos Git y GitHub."
+  display_name: "GitMan: flujos generales"
+  short_description: "Orienta flujos de Git y GitHub."
 policy:
   allow_implicit_invocation: true

@@ -1,4 +1,11 @@
-# Guía de desarrollo de ATO Gestor de Git
+# Guía de desarrollo de GitMan
+
+## Identidad y nombramiento
+
+- Usa **GitMan** como nombre visible principal del plugin; conserva **ATO** en los campos de autoría/desarrollador y en referencias institucionales que lo requieran.
+- Mantén el identificador técnico del plugin como `ato-git-man` y el prefijo `ato-git-` para skills.
+- Redacta las descripciones de skills en español con el patrón: función principal seguida de cuándo usarla (`Úsala cuando...`). Evita anteponer la marca; las descripciones deben permitir inferir la función y activar la skill.
+- Usa el prefijo `GitMan:` en `agents/openai.yaml` para unificar los nombres visibles de las skills.
 
 ## Gobernanza de las skills incluidas
 

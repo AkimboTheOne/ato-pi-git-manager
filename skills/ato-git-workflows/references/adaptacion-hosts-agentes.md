@@ -1,6 +1,6 @@
 # Adaptar e implementar el plugin en otros hosts y agentes
 
-Usa esta guía cuando la persona pida implementar, configurar o usar ATO Git Manager fuera de Codex, o con otro tipo de host, cliente o agente. Esto incluye adaptar el paquete para modelos locales servidos mediante Ollama. La adaptación describe cómo llevar el plugin y sus capacidades al entorno de destino; no significa asignar una tarea Git a otro agente.
+Usa esta guía cuando la persona pida implementar, configurar o usar GitMan fuera de Codex, o con otro tipo de host, cliente o agente. Esto incluye adaptar el paquete para modelos locales servidos mediante Ollama. La adaptación describe cómo llevar el plugin y sus capacidades al entorno de destino; no significa asignar una tarea Git a otro agente.
 
 Codex y `ato-git-workflows` siguen siendo la referencia canónica. Mantén las reglas comunes de Git en la skill principal y añade solo el mapeo necesario para el host de destino.
 
