@@ -70,7 +70,30 @@ fi
 
 if [ ! -x "$VENV_PYTHON" ]; then
   printf 'Creando entorno virtual en %s\n' "$VENV_DIR"
-  python3 -m venv "$VENV_DIR"
+  if ! mkdir "$VENV_DIR"; then
+    printf 'Error: no se pudo reservar %s para crear el entorno virtual. Comprueba si otro proceso lo está creando o si tienes permisos de escritura.\n' \
+      "$VENV_DIR" >&2
+    exit 1
+  fi
+
+  if VENV_ERROR=$(python3 -m venv "$VENV_DIR" 2>&1); then
+    if [ -n "$VENV_ERROR" ]; then
+      printf '%s\n' "$VENV_ERROR"
+    fi
+  else
+    VENV_STATUS=$?
+    if rm -rf "$VENV_DIR"; then
+      printf 'Error: no se pudo crear el entorno virtual. Se eliminó el directorio parcial %s; corrige la causa e inténtalo de nuevo.\n' \
+        "$VENV_DIR" >&2
+    else
+      printf 'Error: no se pudo crear el entorno virtual y no fue posible limpiar el directorio parcial %s. Corrige la causa y elimina ese directorio antes de volver a ejecutar el script.\n' \
+        "$VENV_DIR" >&2
+    fi
+    if [ -n "$VENV_ERROR" ]; then
+      printf 'Error original de Python:\n%s\n' "$VENV_ERROR" >&2
+    fi
+    exit "$VENV_STATUS"
+  fi
 fi
 
 if ! "$VENV_PYTHON" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'; then
