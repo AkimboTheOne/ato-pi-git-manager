@@ -42,17 +42,17 @@ El script comprueba Bash 3.2 o posterior, Python 3.10 o posterior y Git 2.23 o p
 
 Las skills requieren Git para las operaciones locales. Algunas operaciones remotas usan `gh`; cuando no está disponible, pueden usar la integración GitHub conectada si ofrece esa operación.
 
-## Instalar exclusivamente en Codex
+## Registrar GitMan en el marketplace personal
 
 Desde la raíz del checkout, registra e instala la superficie de GitMan:
 
 ```bash
-./scripts/10_install-codex.sh
+./scripts/10_install-openai-plugin.sh
 ```
 
-`scripts/10_install-codex.sh` es exclusivo de Codex; no instala GitMan en otros agentes o marketplaces. Requiere Bash 3.2 o posterior y Python 3.6 o posterior, usa solo la biblioteca estándar de Python y no necesita `.venv` ni instala dependencias. Crea un enlace simbólico en `~/.codex/plugins/`, agrega o actualiza la entrada del plugin en `~/.agents/plugins/marketplace.json` y ejecuta `codex plugin add ato-git-man@<marketplace>` si encuentra Codex CLI, usando el nombre configurado en el marketplace (o `personal` cuando crea uno). Si solo está disponible la aplicación de escritorio, prepara el marketplace personal para que puedas instalarlo desde el directorio de Plugins.
+`scripts/10_install-openai-plugin.sh` registra la fuente local de GitMan para el ecosistema de plugins de OpenAI. Requiere Bash 3.2 o posterior y Python 3.6 o posterior, usa solo la biblioteca estándar de Python y no necesita `.venv` ni instala dependencias. Crea un enlace simbólico en `~/.codex/plugins/` y agrega o actualiza la entrada en `~/.agents/plugins/marketplace.json`. Ese marketplace personal es compartido: Codex CLI y ChatGPT Desktop pueden leerlo. Si encuentra Codex CLI, el script instala GitMan con `codex plugin add ato-git-man@<marketplace>` usando el nombre configurado (o `personal` cuando crea el catálogo). Sin CLI, reinicia ChatGPT Desktop para que detecte el marketplace y luego instala GitMan desde Plugins.
 
-Usa `./scripts/10_install-codex.sh --dry-run` para previsualizar los cambios o `--no-cli` para registrar el origen local sin llamar a Codex CLI. El instalador se puede repetir: conserva las demás entradas del marketplace y se niega a reemplazar una carpeta real o un enlace simbólico que apunte a otro origen.
+Usa `./scripts/10_install-openai-plugin.sh --dry-run` para previsualizar los cambios o `--no-cli` para registrar el origen local sin llamar a Codex CLI. El instalador se puede repetir: conserva las demás entradas del marketplace y se niega a reemplazar una carpeta real o un enlace simbólico que apunte a otro origen.
 
 ## Validar skills
 
@@ -70,7 +70,7 @@ export SKILL_CREATOR_VALIDATOR_PATH="/ruta/al/skill-creator/scripts/quick_valida
 .venv/bin/python "$SKILL_CREATOR_VALIDATOR_PATH" skills/ato-git-release-post-merge
 ```
 
-Usa `.venv/bin/python` para el validador; invocarlo con el Python global no verá PyYAML instalado en este entorno. Estas dependencias son solo para desarrollo y no las necesita `scripts/10_install-codex.sh`.
+Usa `.venv/bin/python` para el validador; invocarlo con el Python global no verá PyYAML instalado en este entorno. Estas dependencias son solo para desarrollo y no las necesita `scripts/10_install-openai-plugin.sh`.
 
 ## Invocar
 

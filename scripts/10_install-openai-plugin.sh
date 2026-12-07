@@ -4,17 +4,18 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-Instala GitMan exclusivamente en el marketplace personal de Codex del usuario actual.
+Registra GitMan en el marketplace personal de OpenAI e instala mediante Codex CLI si está disponible.
 
-Usage: scripts/10_install-codex.sh [--dry-run] [--no-cli] [--help]
+Usage: scripts/10_install-openai-plugin.sh [--dry-run] [--no-cli] [--help]
 
 Options:
   --dry-run  Muestra los cambios previstos sin escribir archivos ni instalar el plugin.
   --no-cli   Registra el plugin local, pero omite `codex plugin add`.
   --help     Muestra esta ayuda.
 
-Requisitos: Bash 3.2 o posterior y Python 3.6 o posterior. Codex CLI es opcional; si no está
-disponible, el script prepara el marketplace personal para instalarlo desde la interfaz.
+Requisitos: Bash 3.2 o posterior y Python 3.6 o posterior. Codex CLI es opcional; el marketplace
+personal que registra es compartido por Codex y ChatGPT Desktop. Sin CLI, reinicia ChatGPT Desktop
+para que detecte el marketplace antes de instalar el plugin desde Plugins.
 Ejecuta este script desde una copia del repositorio del plugin.
 EOF
 }
@@ -200,10 +201,10 @@ if [ "$DRY_RUN" -eq 1 ]; then
 fi
 
 if [ "$NO_CLI" -eq 1 ]; then
-  printf 'Marketplace listo. Instala %s desde Plugins de Codex cuando quieras.\n' "$PLUGIN_NAME"
+  printf 'Marketplace listo. Reinicia ChatGPT Desktop para que detecte el catálogo y luego instala %s desde Plugins.\n' "$PLUGIN_NAME"
 elif command -v codex >/dev/null 2>&1; then
   MARKETPLACE_NAME=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["name"])' "$HOME_DIR/.agents/plugins/marketplace.json")
   codex plugin add "${PLUGIN_NAME}@${MARKETPLACE_NAME}"
 else
-  printf 'Marketplace listo. No se encontró Codex CLI; instala %s desde la interfaz de Plugins de Codex.\n' "$PLUGIN_NAME"
+  printf 'Marketplace listo. No se encontró Codex CLI; reinicia ChatGPT Desktop para que detecte el catálogo y luego instala %s desde Plugins.\n' "$PLUGIN_NAME"
 fi
