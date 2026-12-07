@@ -17,7 +17,9 @@ Codex es el host principal y esta skill contiene el flujo canónico. Mantén opc
 
 ## Mantenimiento de skills
 
-Todas las skills incluidas en este plugin se rigen por `$ato-ai-skill-governance`. Antes de planificar la creación, revisión o cambios de comportamiento de una skill del paquete, invoca esa skill de gobernanza y sigue los pasos de validación que correspondan. Si no está disponible, pausa el mantenimiento de skills hasta poder usarla. No la invoques para solicitudes normales de flujos Git.
+Las skills y los artefactos de IA relacionados de este plugin se rigen por `$ato-gov-man:ato-gov-skill-governance`. Antes de planificar la creación, revisión o cambios de comportamiento, activación, metadatos o estructura de un artefacto del paquete, invoca GovMan y sigue la fase de gobernanza que corresponda, comenzando por `ato-gov-skill-question` cuando deban validarse necesidad, alcance o riesgo. Si no está disponible, pausa el mantenimiento de artefactos de IA hasta poder usarla. No la invoques para solicitudes normales de flujos Git.
+
+Este repositorio es la superficie de desarrollo; distingue la copia productiva estable. Prueba scripts con destinos virtuales controlados dentro del checkout, especialmente el instalador mediante un `HOME` temporal y `--no-cli`. No escribas en el marketplace personal ni en la copia productiva durante el desarrollo. Tras validar una versión, prepara el pull request hacia la superficie productiva y reserva la instalación compartida para esa superficie.
 
 ## Identificar primero el contexto
 

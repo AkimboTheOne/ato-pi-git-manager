@@ -9,7 +9,7 @@ Conserva activa la rama fuente del PR durante la revisión y al terminar. No cam
 
 Para cada invocación:
 
-1. Lee las instrucciones `AGENTS.md` aplicables al repositorio y cualquier criterio de revisión documentado. Usa `$ato-ai-skill-governance` cuando esté disponible y resulte pertinente; no asumas una ruta local fija.
+1. Lee las instrucciones `AGENTS.md` aplicables al repositorio y cualquier criterio de revisión documentado. Usa `$ato-gov-man:ato-gov-skill-governance` cuando esté disponible y resulte pertinente; no asumas una ruta local fija.
 2. Identifica el PR con el contexto o la aplicación conectada `$github` cuando esté disponible; úsala para leer metadatos, diff y comentarios del PR si sus operaciones lo permiten. También puedes usar en terminal `gh pr view NUMERO`, `gh pr diff NUMERO` y `git diff BASE...HEAD` para verificar el cambio localmente. Confirma URL o número, estado, ramas base y fuente y SHA actual antes del análisis. Si la integración no cubre la lectura requerida, usa `gh` o la URL del PR con las herramientas disponibles. Si no se puede identificar, solicita URL o número válidos y detente sin publicar un dictamen. Si el PR no está abierto, puedes completar y reportar el análisis, pero no afirmes que se publicó un dictamen en GitHub.
 3. Comunica en una línea el PR, el alcance integral y el criterio de cierre: cubrir todo el diff frente a su rama base, incluidas las partes pertinentes de archivos nuevos.
 4. Analiza directamente el diff, el código relacionado y las verificaciones relevantes disponibles. Busca defectos concretos, regresiones, omisiones y duplicación introducida por el cambio. Documenta cualquier límite en las capacidades de revisión disponibles.
