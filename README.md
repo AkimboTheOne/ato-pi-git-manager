@@ -16,16 +16,18 @@ La marca ATO aparece solo como autoría técnica; GitMan es el nombre visible de
 
 ## Skills
 
+Los nombres visibles incluyen fases orientativas: `00` información y flujos generales, `01` inicialización, `02` rama, `03` commit, `04` SemVer y preparación de PR, `05` revisiones y hallazgos, `06` merge y `07` publicación. Un número compartido agrupa capacidades relacionadas; no obliga a ejecutar todas las fases. Ante una fase recomendada pendiente, el agente informa el estado y los riesgos y decide según el objetivo y los permisos recibidos; consulta si no puede decidir o si se requiere aprobación. Los requisitos del repositorio y las protecciones del proveedor siguen vigentes.
+
 - `ato-git-info`: punto de entrada para inferir la intención y enrutar a una skill; también enumera las capacidades del plugin.
 - `ato-git-rama-trabajo`: establece el contexto del cambio, crea una rama de trabajo y verifica que conserve los cambios locales.
-- `ato-git-commit-local`: propone alcance y mensaje Conventional Commit y espera confirmación antes de crear el commit local.
+- `ato-git-commit-local`: prepara y crea un commit local con alcance y mensaje acordes con el cambio.
 - `ato-git-init`: valida si la base del proyecto ya pertenece a un repositorio Git e inicializa uno local si falta.
 - `ato-git-workflows`: flujos habituales de Git, `gh` y GitHub.
 - `ato-git-pr-preparacion`: preparación y publicación de pull requests.
-- `ato-git-pr-merge`: integración de un pull request después de verificar el dictamen integral vigente y las aprobaciones requeridas.
+- `ato-git-pr-merge`: integración de un pull request considerando el dictamen disponible y las aprobaciones requeridas.
 - `ato-git-release-publicacion`: preparación y publicación de releases.
 - `ato-git-release-post-merge`: coordina la publicación de un cambio integrado sin cambiar la rama activa.
-- `ato-git-review-gobernado`: revisión integral que publica hallazgos o el dictamen sin hallazgos en el pull request; su resultado registrado es requisito para los gates de merge y release de GitMan.
+- `ato-git-review-gobernado`: revisión integral que publica hallazgos o el dictamen sin hallazgos en el pull request; su resultado informa las decisiones posteriores de merge y release.
 - `ato-git-pr-hallazgos`: recupera y prioriza hallazgos; puede corregirlos, actualizar el PR, resolver sus hilos y solicitar una nueva revisión integral.
 - `ato-git-review-parcial`: revisión de solo lectura con alcance acotado.
 - `ato-git-semver-validacion`: inferencia y validación SemVer para cambios del repositorio.
