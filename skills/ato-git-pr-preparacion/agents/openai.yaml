@@ -1,5 +1,5 @@
 interface:
-  display_name: "GitMan: preparar pull request"
+  display_name: "GitMan: 40 preparar pull request"
   short_description: "Prepara y publica pull requests."
 policy:
   allow_implicit_invocation: true

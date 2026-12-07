@@ -11,6 +11,8 @@ GitMan es reutilizable en otros proyectos: adapta cada flujo a las instrucciones
 
 La confirmación depende del riesgo y del alcance, no de si la acción es local o remota. Una invocación directa de una skill de acción autoriza la operación que esa skill anuncia, incluidos sus efectos remotos ordinarios, si el destino está claro. No pidas una segunda aprobación para push o creación/actualización de PR durante la preparación de un PR. Reserva la aprobación explícita para operaciones críticas o destructivas, como merge, force-push, reescritura de historial publicado, borrado o sobrescritura. Aclara solo destinos o alcances que no puedan deducirse con seguridad.
 
+Las fases numeradas de GitMan orientan la secuencia y pueden compartir número; no son requisitos por sí mismas. Una delegación o corrección puede volver a una fase anterior sin repetir las fases ya acreditadas; retoma el flujo que la invocó con el nuevo resultado y contexto. Si falta una fase recomendada, informa su estado y riesgos y decide si cumplirla o continuar según el objetivo, las instrucciones y los permisos recibidos. Consulta al operador si no permiten decidir o exigen aprobación. No presentes una fase omitida como cumplida y respeta los requisitos explícitos del repositorio y del proveedor.
+
 Codex es el host principal y esta skill contiene el flujo canónico. Mantén opcionales las instrucciones específicas de cada host. Lee [la guía para adaptar e implementar el plugin en otros hosts y tipos de agentes](references/adaptacion-hosts-agentes.md) cuando la persona pida implementarlo o usarlo fuera de Codex, incluidos modelos locales servidos mediante Ollama.
 
 ## Mantenimiento de skills
@@ -63,7 +65,7 @@ Cuando la persona pida iniciar Git en la base del proyecto, invoca `$ato-git-ini
 
 ### Crear un commit local
 
-Cuando la persona pida crear un commit local, invoca `$ato-git-commit-local`. No crees commits como paso implícito de otras tareas.
+Cuando la persona pida crear un commit local, invoca `$ato-git-commit-local`. Un flujo superior autorizado puede invocarla cuando necesite confirmar cambios para completar la tarea, como al preparar un PR.
 
 ### Crear una rama de trabajo
 

@@ -1,5 +1,5 @@
 interface:
-  display_name: "GitMan: validar SemVer"
+  display_name: "GitMan: 40 validar SemVer"
   short_description: "Infiere y valida versiones SemVer."
 policy:
   allow_implicit_invocation: true

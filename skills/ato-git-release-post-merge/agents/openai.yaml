@@ -1,5 +1,5 @@
 interface:
-  display_name: "GitMan: release post-merge"
+  display_name: "GitMan: 70 release post-merge"
   short_description: "Coordina releases tras el merge."
 policy:
   allow_implicit_invocation: true

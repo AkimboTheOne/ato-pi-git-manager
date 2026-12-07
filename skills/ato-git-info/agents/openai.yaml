@@ -1,5 +1,5 @@
 interface:
-  display_name: "GitMan: información y enrutamiento"
+  display_name: "GitMan: 00 información y enrutamiento"
   short_description: "Enruta tareas y describe capacidades."
 policy:
   allow_implicit_invocation: true
