@@ -22,7 +22,14 @@ Esta guía rige el desarrollo de este repositorio GitMan. No es una política ge
 
 - Mantén sincronizados el nombre y la versión de `plugin.json` y `.codex-plugin/plugin.json`.
 - Mantén independiente el nombre del directorio del repositorio y el nombre técnico del plugin.
-- Después de cambiar archivos del plugin, actualiza la instalación local de Codex mediante `scripts/install.sh`.
+- Después de cambiar archivos del plugin, actualiza la instalación local mediante `scripts/10_install-openai-plugin.sh`.
+
+## Requisitos y entorno local
+
+- Los scripts requieren Bash 3.2 o posterior. `scripts/10_install-openai-plugin.sh` requiere Python 3.6 o posterior y usa solo la biblioteca estándar de Python. Registra la fuente en el marketplace personal compartido por Codex y ChatGPT Desktop; si Codex CLI está disponible, también instala GitMan allí. Sin CLI, reinicia ChatGPT Desktop para que detecte el marketplace antes de instalar desde Plugins.
+- `scripts/00_install-deps.sh` prepara las dependencias de desarrollo en `.venv` y requiere Python 3.10 o posterior por `PyYAML==6.0.4` en `requirements-dev.txt`. También verifica Git 2.23 o posterior, requerido por las skills que usan `git switch`.
+- `gh` es opcional si la integración de GitHub conectada al host admite la operación solicitada. Los scripts no instalan herramientas del sistema ni usan `sudo`.
+- Para preparar un checkout, ejecuta primero `scripts/00_install-deps.sh` y después `scripts/10_install-openai-plugin.sh`. Este último registra GitMan en el marketplace personal e instala en Codex CLI si está disponible; el entorno `.venv` es para desarrollo y no es una dependencia de runtime de las skills instaladas.
 
 ## Entrada de inferencia para Git
 

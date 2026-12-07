@@ -4,17 +4,18 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-Instala GitMan en el marketplace personal de Codex del usuario actual.
+Registra GitMan en el marketplace personal de OpenAI e instala mediante Codex CLI si está disponible.
 
-Usage: scripts/install.sh [--dry-run] [--no-cli] [--help]
+Usage: scripts/10_install-openai-plugin.sh [--dry-run] [--no-cli] [--help]
 
 Options:
   --dry-run  Muestra los cambios previstos sin escribir archivos ni instalar el plugin.
   --no-cli   Registra el plugin local, pero omite `codex plugin add`.
   --help     Muestra esta ayuda.
 
-Requisitos: Bash 3.2 o posterior y Python 3. Codex CLI es opcional; si no está
-disponible, el script prepara el marketplace personal para instalarlo desde la interfaz.
+Requisitos: Bash 3.2 o posterior y Python 3.6 o posterior. Codex CLI es opcional; el marketplace
+personal que registra es compartido por Codex y ChatGPT Desktop. Sin CLI, reinicia ChatGPT Desktop
+para que detecte el marketplace antes de instalar el plugin desde Plugins.
 Ejecuta este script desde una copia del repositorio del plugin.
 EOF
 }
@@ -33,7 +34,13 @@ while [ "$#" -gt 0 ]; do
 done
 
 if ! command -v python3 >/dev/null 2>&1; then
-  printf 'Error: se necesita Python 3 para actualizar de forma segura el JSON del marketplace.\n' >&2
+  printf 'Error: se necesita Python 3.6 o posterior para actualizar de forma segura el JSON del marketplace.\n' >&2
+  exit 1
+fi
+
+if ! python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 6) else 1)'; then
+  printf 'Error: se necesita Python 3.6 o posterior para actualizar de forma segura el JSON del marketplace (actual: %s).\n' \
+    "$(python3 --version 2>&1)" >&2
   exit 1
 fi
 
@@ -111,8 +118,12 @@ if marketplace.exists():
         raise SystemExit(f"Error: no se puede leer JSON válido del marketplace en {marketplace}: {exc}")
     if not isinstance(data, dict) or not isinstance(data.get("plugins", []), list):
         raise SystemExit(f"Error: el marketplace debe ser un objeto con una lista plugins: {marketplace}")
+    marketplace_name = data.get("name")
+    if not isinstance(marketplace_name, str) or not marketplace_name.strip():
+        raise SystemExit(f"Error: el marketplace debe definir un nombre no vacío en {marketplace}.")
 else:
     data = {"name": "personal", "interface": {"displayName": "Plugins personales"}, "plugins": []}
+    marketplace_name = data["name"]
 
 entries = data.setdefault("plugins", [])
 matches = [entry for entry in entries if isinstance(entry, dict) and entry.get("name") == name]
@@ -125,7 +136,18 @@ if matches:
     if not isinstance(source, dict) or source.get("source") != "local":
         raise SystemExit(f"Error: la entrada {name} del marketplace no es un plugin local; no se reemplazará.")
     entry["source"] = {"source": "local", "path": relative_plugin_path}
-    entry.setdefault("policy", {"installation": "AVAILABLE", "authentication": "ON_INSTALL"})
+    policy = entry.setdefault("policy", {})
+    if not isinstance(policy, dict):
+        raise SystemExit(f"Error: la política de instalación de {name} debe ser un objeto.")
+    policy.setdefault("installation", "AVAILABLE")
+    policy.setdefault("authentication", "ON_INSTALL")
+    if not isinstance(policy["installation"], str) or not policy["installation"]:
+        raise SystemExit(f"Error: policy.installation de {name} debe ser una cadena no vacía.")
+    if not isinstance(policy["authentication"], str) or not policy["authentication"]:
+        raise SystemExit(f"Error: policy.authentication de {name} debe ser una cadena no vacía.")
+    category = entry.get("category")
+    if not isinstance(category, str) or not category:
+        entry["category"] = portable.get("extensions", {}).get("com.openai", {}).get("interface", {}).get("category", "Productivity")
 else:
     interface = portable.get("extensions", {}).get("com.openai", {}).get("interface", {})
     entry = {
@@ -179,9 +201,10 @@ if [ "$DRY_RUN" -eq 1 ]; then
 fi
 
 if [ "$NO_CLI" -eq 1 ]; then
-  printf 'Marketplace listo. Instala %s desde Plugins de Codex cuando quieras.\n' "$PLUGIN_NAME"
+  printf 'Marketplace listo. Reinicia ChatGPT Desktop para que detecte el catálogo y luego instala %s desde Plugins.\n' "$PLUGIN_NAME"
 elif command -v codex >/dev/null 2>&1; then
-  codex plugin add "${PLUGIN_NAME}@personal"
+  MARKETPLACE_NAME=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["name"])' "$HOME_DIR/.agents/plugins/marketplace.json")
+  codex plugin add "${PLUGIN_NAME}@${MARKETPLACE_NAME}"
 else
-  printf 'Marketplace listo. No se encontró Codex CLI; instala %s desde la interfaz de Plugins de Codex.\n' "$PLUGIN_NAME"
+  printf 'Marketplace listo. No se encontró Codex CLI; reinicia ChatGPT Desktop para que detecte el catálogo y luego instala %s desde Plugins.\n' "$PLUGIN_NAME"
 fi
