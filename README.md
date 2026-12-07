@@ -30,23 +30,33 @@ La marca ATO aparece solo como autoría técnica; GitMan es el nombre visible de
 - `ato-git-review-parcial`: revisión de solo lectura con alcance acotado.
 - `ato-git-semver-validacion`: inferencia y validación SemVer para cambios del repositorio.
 
-## Instalar en otro host
+## Preparar el entorno de desarrollo
 
-1. Copia o clona este repositorio en el host.
-2. Comprueba que estén disponibles Bash 3.2 o posterior y Python 3. El instalador usa Python 3 del sistema para actualizar el JSON del marketplace de forma segura; no instala dependencias ni usa `sudo`.
-3. Desde la raíz del repositorio, ejecuta:
+En un entorno de desarrollo de IA, después de copiar o clonar GitMan, prepara primero las dependencias y herramientas locales:
 
-   ```bash
-   ./scripts/install.sh
-   ```
+```bash
+./scripts/00_install-deps.sh
+```
 
-El instalador crea un enlace simbólico en `~/.codex/plugins/`, agrega o actualiza la entrada del plugin en `~/.agents/plugins/marketplace.json` y lo instala con `codex plugin add ato-git-man@personal` si encuentra Codex CLI. Si solo está disponible la aplicación de escritorio, prepara el marketplace personal para que puedas instalarlo desde el directorio de Plugins.
+El script comprueba Bash 3.2 o posterior, Python 3.10 o posterior y Git 2.23 o posterior. Avisa si falta GitHub CLI (`gh`), que es opcional cuando la integración GitHub conectada admite la operación. No instala herramientas del sistema ni usa `sudo`. Crea o reutiliza `.venv` e instala las dependencias fijadas en `requirements-dev.txt`; requiere acceso al índice configurado para `pip`.
 
-Usa `./scripts/install.sh --dry-run` para previsualizar los cambios o `--no-cli` para registrar el origen local sin llamar a Codex CLI. El instalador se puede repetir: conserva las demás entradas del marketplace y se niega a reemplazar una carpeta real o un enlace simbólico que apunte a otro origen.
+Las skills requieren Git para las operaciones locales. Algunas operaciones remotas usan `gh`; cuando no está disponible, pueden usar la integración GitHub conectada si ofrece esa operación.
+
+## Instalar exclusivamente en Codex
+
+Desde la raíz del checkout, registra e instala la superficie de GitMan:
+
+```bash
+./scripts/10_install-codex.sh
+```
+
+`scripts/10_install-codex.sh` es exclusivo de Codex; no instala GitMan en otros agentes o marketplaces. Requiere Bash 3.2 o posterior y Python 3.6 o posterior, usa solo la biblioteca estándar de Python y no necesita `.venv` ni instala dependencias. Crea un enlace simbólico en `~/.codex/plugins/`, agrega o actualiza la entrada del plugin en `~/.agents/plugins/marketplace.json` y ejecuta `codex plugin add ato-git-man@<marketplace>` si encuentra Codex CLI, usando el nombre configurado en el marketplace (o `personal` cuando crea uno). Si solo está disponible la aplicación de escritorio, prepara el marketplace personal para que puedas instalarlo desde el directorio de Plugins.
+
+Usa `./scripts/10_install-codex.sh --dry-run` para previsualizar los cambios o `--no-cli` para registrar el origen local sin llamar a Codex CLI. El instalador se puede repetir: conserva las demás entradas del marketplace y se niega a reemplazar una carpeta real o un enlace simbólico que apunte a otro origen.
 
 ## Validar skills
 
-El validador oficial `quick_validate.py` de Skill Creator pertenece al entorno de Codex y no se distribuye con GitMan. Para ejecutarlo con sus dependencias aisladas del Python del sistema:
+El validador oficial `quick_validate.py` de Skill Creator pertenece al entorno de Codex y no se distribuye con GitMan. Para ejecutarlo con sus dependencias aisladas del Python del sistema, prepara el entorno con `scripts/00_install-deps.sh` o ejecuta manualmente:
 
 ```bash
 python3 -m venv .venv
@@ -60,7 +70,7 @@ export SKILL_CREATOR_VALIDATOR_PATH="/ruta/al/skill-creator/scripts/quick_valida
 .venv/bin/python "$SKILL_CREATOR_VALIDATOR_PATH" skills/ato-git-release-post-merge
 ```
 
-Usa `.venv/bin/python` para el validador; invocarlo con el Python global no verá PyYAML instalado en este entorno. Estas dependencias son solo para desarrollo y no las necesita `scripts/install.sh`.
+Usa `.venv/bin/python` para el validador; invocarlo con el Python global no verá PyYAML instalado en este entorno. Estas dependencias son solo para desarrollo y no las necesita `scripts/10_install-codex.sh`.
 
 ## Invocar
 
