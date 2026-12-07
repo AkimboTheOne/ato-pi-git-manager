@@ -1,5 +1,5 @@
 interface:
-  display_name: "GitMan: 05 revisión parcial"
+  display_name: "GitMan: 50 revisión parcial"
   short_description: "Revisa un alcance concreto."
 policy:
   allow_implicit_invocation: true

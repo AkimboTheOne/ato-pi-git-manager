@@ -1,5 +1,5 @@
 interface:
-  display_name: "GitMan: 01 inicializar repositorio"
+  display_name: "GitMan: 10 inicializar repositorio"
   short_description: "Inicializa Git si el repositorio falta."
 policy:
   allow_implicit_invocation: true

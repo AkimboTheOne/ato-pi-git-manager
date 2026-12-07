@@ -1,5 +1,5 @@
 interface:
-  display_name: "GitMan: 06 mergear pull request"
+  display_name: "GitMan: 60 mergear pull request"
   short_description: "Integra PRs con requisitos aplicables."
 policy:
   allow_implicit_invocation: true

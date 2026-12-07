@@ -1,5 +1,5 @@
 interface:
-  display_name: "GitMan: 03 commit local"
+  display_name: "GitMan: 30 commit local"
   short_description: "Propone y confirma commits locales."
 policy:
   allow_implicit_invocation: true

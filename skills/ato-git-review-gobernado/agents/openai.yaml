@@ -1,5 +1,5 @@
 interface:
-  display_name: "GitMan: 05 revisión integral"
+  display_name: "GitMan: 50 revisión integral"
   short_description: "Revisa y deja dictamen en el PR."
 policy:
   allow_implicit_invocation: true
