@@ -45,15 +45,38 @@ El script comprueba Bash 3.2 o posterior, Python 3.10 o posterior y Git 2.23 o p
 
 Las skills requieren Git para las operaciones locales. Algunas operaciones remotas usan `gh`; cuando no está disponible, pueden usar la integración GitHub conectada si ofrece esa operación.
 
-## Registrar GitMan en el marketplace personal
+## Probar el instalador en desarrollo
 
-Desde la raíz del checkout, registra e instala la superficie de GitMan:
+Este checkout es la superficie de desarrollo. La superficie productiva es la otra copia estable desde la que se instala GitMan; no la uses como destino de pruebas ni confundas sus versiones.
+
+Prueba la instalación real del script con un `HOME` temporal dentro de este checkout y sin Codex CLI:
+
+```bash
+TEST_HOME="$(mktemp -d "${PWD}/.gitman-install-test.XXXXXX")"
+trap 'rm -rf "$TEST_HOME"' EXIT HUP INT TERM
+HOME="$TEST_HOME" ./scripts/10_install-openai-plugin.sh --no-cli
+test "$(readlink "$TEST_HOME/.codex/plugins/ato-git-man")" = "$(pwd)"
+python3 - "$TEST_HOME/.agents/plugins/marketplace.json" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as handle:
+    marketplace = json.load(handle)
+assert any(entry.get("name") == "ato-git-man" for entry in marketplace["plugins"])
+PY
+```
+
+La prueba valida el enlace y el marketplace virtuales sin modificar `~/.codex`, `~/.agents` ni la superficie productiva. Usa `--dry-run` para previsualizar sin escribir. Cuando una versión actualizada esté validada, prepara el pull request hacia la superficie productiva; la instalación compartida se realiza allí después de la revisión.
+
+## Registrar GitMan en la superficie productiva
+
+Desde la raíz de la copia productiva, registra e instala la versión aprobada:
 
 ```bash
 ./scripts/10_install-openai-plugin.sh
 ```
 
-`scripts/10_install-openai-plugin.sh` registra la fuente local de GitMan para el ecosistema de plugins de OpenAI. Requiere Bash 3.2 o posterior y Python 3.6 o posterior, usa solo la biblioteca estándar de Python y no necesita `.venv` ni instala dependencias. Crea un enlace simbólico en `~/.codex/plugins/` y agrega o actualiza la entrada en `~/.agents/plugins/marketplace.json`. Ese marketplace personal es compartido: Codex CLI y ChatGPT Desktop pueden leerlo. Si encuentra Codex CLI, el script instala GitMan con `codex plugin add ato-git-man@<marketplace>` usando el nombre configurado (o `personal` cuando crea el catálogo). Sin CLI, reinicia ChatGPT Desktop para que detecte el marketplace y luego instala GitMan desde Plugins.
+`scripts/10_install-openai-plugin.sh` registra la fuente local de GitMan para el ecosistema de plugins de OpenAI. Requiere Bash 3.2 o posterior y Python 3.6 o posterior, usa solo la biblioteca estándar de Python y no necesita `.venv` ni instala dependencias. Crea un enlace simbólico en `~/.codex/plugins/` y agrega o actualiza la entrada en `~/.agents/plugins/marketplace.json`. Ese marketplace personal es compartido: Codex CLI y ChatGPT Desktop pueden leerlo. Si encuentra Codex CLI, el script instala GitMan con `codex plugin add ato-git-man@<marketplace>` usando el nombre configurado (o `personal` cuando crea el catálogo). Sin CLI, reinicia ChatGPT Desktop para que detecte el marketplace y luego instala GitMan desde Plugins. No ejecutes este paso desde la superficie de desarrollo.
 
 Usa `./scripts/10_install-openai-plugin.sh --dry-run` para previsualizar los cambios o `--no-cli` para registrar el origen local sin llamar a Codex CLI. El instalador se puede repetir: conserva las demás entradas del marketplace y se niega a reemplazar una carpeta real o un enlace simbólico que apunte a otro origen.
 
@@ -79,6 +102,8 @@ Usa `.venv/bin/python` para el validador; invocarlo con el Python global no ver�
 
 En Codex, usa `$ato-git-info` como punto de entrada para describir una tarea Git/GitHub general; para una operación especializada también puedes invocar directamente su skill, como `$ato-git-commit-local`. La skill `ato-git-workflows` contiene la guía canónica y opcional para implementar y usar el plugin en otros hosts o tipos de agentes, incluidos los que ejecutan modelos mediante Ollama.
 
-## Gobernanza de skills
+## Gobernanza de artefactos de IA
 
-Todas las skills de este plugin se rigen por `$ato-ai-skill-governance`. Aplícala antes de planificar la creación, revisión o cambio de comportamiento de una skill incluida. Cada skill debe tener un archivo `VERSION` en su directorio con una versión Semantic Version válida. Si la skill de gobernanza no está disponible en un host, pausa el mantenimiento de skills hasta poder usarla.
+GitMan usa GovMan AI mediante `$ato-gov-man:ato-gov-skill-governance` para gobernar sus artefactos de IA: `SKILL.md`, `VERSION`, `agents/openai.yaml`, referencias, plantillas y manifiestos del plugin. Antes de crear, revisar o cambiar su comportamiento, activación, metadatos o estructura, valida la necesidad, el responsable, el alcance, la auditabilidad y la reversibilidad. La fase inicial es `ato-gov-skill-question`; las demás fases solo se aplican cuando el alcance las justifica.
+
+Esta política es un control de proceso con supervisión humana, no un runtime de GovMan. Los scripts, la documentación operativa y las reglas de release siguen sus propias instrucciones. Cada skill debe tener un archivo `VERSION` en su directorio con una versión Semantic Version válida. Si GovMan no está disponible, pausa el mantenimiento de los artefactos de IA; las solicitudes normales de flujos Git siguen sus skills operativas.
