@@ -16,7 +16,7 @@ La marca ATO aparece solo como autoría técnica; GitMan es el nombre visible de
 
 ## Skills
 
-Los nombres visibles incluyen fases orientativas: `00` información y flujos generales, `10` inicialización, `20` rama, `30` commit, `40` SemVer y preparación de PR, `50` revisiones y hallazgos, `60` merge, `70` coordinación post-merge y `80` publicación del release. Las decenas reservan espacio para subtareas; un número compartido agrupa capacidades relacionadas. La coordinación puede delegar en la publicación, sin exigir invocar ambas por separado. Una corrección puede volver a una fase anterior y después retomar el flujo; la numeración no obliga a ejecutar todas las fases ni a repetir las ya acreditadas. Ante una fase recomendada pendiente, el agente informa el estado y los riesgos y decide según el objetivo y los permisos recibidos; consulta si no puede decidir o si se requiere aprobación. Los requisitos del repositorio y las protecciones del proveedor siguen vigentes.
+Los nombres visibles incluyen fases orientativas: `00` información y flujos generales, `10` inicialización, `20` rama, `30` commit, `40` SemVer y preparación de PR, `50` revisiones y hallazgos, `60` merge, `70` coordinación post-merge, `80` publicación del release y `90` limpieza y sincronización post-merge. Las decenas reservan espacio para subtareas; un número compartido agrupa capacidades relacionadas. La coordinación puede delegar en la publicación, sin exigir invocar ambas por separado. Una corrección puede volver a una fase anterior y después retomar el flujo; la numeración no obliga a ejecutar todas las fases ni a repetir las ya acreditadas. Ante una fase recomendada pendiente, el agente informa el estado y los riesgos y decide según el objetivo y los permisos recibidos; consulta si no puede decidir o si se requiere aprobación. Los requisitos del repositorio y las protecciones del proveedor siguen vigentes.
 
 - `ato-git-info`: punto de entrada para inferir la intención y enrutar a una skill; también enumera las capacidades del plugin.
 - `ato-git-rama-trabajo`: establece el contexto del cambio, crea una rama de trabajo y verifica que conserve los cambios locales.
@@ -27,6 +27,7 @@ Los nombres visibles incluyen fases orientativas: `00` información y flujos gen
 - `ato-git-pr-merge`: integración de un pull request considerando el dictamen disponible y las aprobaciones requeridas.
 - `ato-git-release-publicacion`: preparación y publicación de releases.
 - `ato-git-release-post-merge`: coordina la publicación de un cambio integrado sin cambiar la rama activa.
+- `ato-git-limpieza-post-merge`: revisa ramas fusionadas, propone su limpieza y sincroniza de forma segura la rama principal local; el borrado requiere autorización para las ramas concretas.
 - `ato-git-review-gobernado`: revisión integral que publica hallazgos o el dictamen sin hallazgos en el pull request; su resultado informa las decisiones posteriores de merge y release.
 - `ato-git-pr-hallazgos`: recupera y prioriza hallazgos; puede corregirlos, actualizar el PR, resolver sus hilos y solicitar una nueva revisión integral.
 - `ato-git-review-parcial`: revisión de solo lectura con alcance acotado.

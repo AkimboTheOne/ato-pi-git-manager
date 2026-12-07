@@ -1,0 +1,5 @@
+interface:
+  display_name: "GitMan: 90 limpieza post-merge"
+  short_description: "Revisa ramas y sincroniza main."
+policy:
+  allow_implicit_invocation: true
