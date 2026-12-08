@@ -1,3 +1,5 @@
 interface:
   display_name: "GitMan: 50 hallazgos del PR"
   short_description: "Recupera y corrige hallazgos de PR."
+policy:
+  allow_implicit_invocation: true
