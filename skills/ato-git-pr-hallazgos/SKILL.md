@@ -15,3 +15,7 @@ description: Recupera, prioriza y corrige hallazgos de revisión de un pull requ
 8. Recomienda una revisión integral del nuevo SHA cuando sea pertinente. Invoca `$ato-git-review-gobernado` si la solicitud, las instrucciones o los requisitos del repositorio la requieren; de lo contrario, decide según el objetivo y la autorización disponibles y pregunta si no permiten decidir. Informa la decisión, el resultado o la revisión pendiente, el SHA y los hilos resueltos. No presentes una revisión ausente, incompleta o con hallazgos como satisfecha; un dictamen limpio no sustituye aprobaciones formales ni checks exigidos por el proyecto.
 
 No afirmes que un hallazgo está resuelto por una edición local, un hilo cerrado en otro SHA o un dictamen anterior. No publiques comentarios adicionales salvo los necesarios para el flujo de preparación y revisión.
+
+## Formato de entrega
+
+Al finalizar, sigue la [referencia común de salidas](../../references/formato-salidas.md) para presentar el resultado, la evidencia, los vínculos y los pendientes aplicables. Conserva los estados y contratos específicos de esta skill y las convenciones del repositorio de destino.

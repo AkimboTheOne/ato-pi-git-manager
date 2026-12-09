@@ -17,3 +17,7 @@ Actúa como punto de entrada para solicitudes generales de Git/GitHub y como inv
 4. Respeta una invocación directa de una skill especializada: no agregues esta etapa de enrutamiento ni repitas confirmaciones. No enrutes de vuelta a esta skill ni crees ciclos entre skills.
 
 Al enrutar, deja que la skill elegida realice el trabajo y sus verificaciones. Al informar capacidades, responde en español con el nombre/versión si se conocen, la lista y sus descripciones. No incluyas rutas locales ni detalles internos salvo que la persona los pida.
+
+## Formato de entrega
+
+Al finalizar, sigue la [referencia común de salidas](../../references/formato-salidas.md) para presentar el resultado, la evidencia, los vínculos y los pendientes aplicables. Conserva los estados y contratos específicos de esta skill y las convenciones del repositorio de destino.

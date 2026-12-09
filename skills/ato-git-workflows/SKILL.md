@@ -99,3 +99,7 @@ Cuando la persona pida crear una rama de trabajo y conservar en ella los cambios
 ## Comunicar los resultados
 
 Mantén la explicación concisa. Nombra el repositorio, la rama y el destino remoto cuando corresponda. Distingue los comandos ejecutados de las sugerencias. Resume los archivos o refs modificados, incluye las URL de GitHub para objetos remotos y menciona cualquier conflicto pendiente o estado remoto sin verificar.
+
+## Formato de entrega
+
+Al finalizar, sigue la [referencia común de salidas](../../references/formato-salidas.md) para presentar el resultado, la evidencia, los vínculos y los pendientes aplicables. Conserva los estados y contratos específicos de esta skill y las convenciones del repositorio de destino.

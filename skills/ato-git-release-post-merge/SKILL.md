@@ -11,3 +11,7 @@ description: Coordina la publicación de un cambio ya integrado sin cambiar la r
 4. Verifica el resultado remoto y reporta tag, versión, commit objetivo, enlace del release y cualquier bloqueo. No declares éxito sin confirmación del proveedor.
 
 Esta skill coordina; no mergea PRs ni publica en segundo plano. La invocación para publicar autoriza el tag y release según la política del repositorio, nunca un bypass de sus protecciones.
+
+## Formato de entrega
+
+Al finalizar, sigue la [referencia común de salidas](../../references/formato-salidas.md) para presentar el resultado, la evidencia, los vínculos y los pendientes aplicables. Conserva los estados y contratos específicos de esta skill y las convenciones del repositorio de destino.
