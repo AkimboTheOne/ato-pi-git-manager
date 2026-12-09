@@ -16,3 +16,7 @@ description: Revisa de forma acotada un commit, archivos o un aspecto concreto d
 4. Comunica brevemente el alcance parcial y, si aplica, el PR relacionado antes de analizar. Presenta primero los hallazgos accionables y después indica riesgos o brechas relevantes para el alcance revisado. Aclara que el resultado no equivale a aprobar un PR completo.
 
 Esta skill es de solo lectura: no edites archivos ni apliques correcciones.
+
+## Formato de entrega
+
+Al finalizar, sigue la [referencia común de salidas](../../references/formato-salidas.md) para presentar el resultado, la evidencia, los vínculos y los pendientes aplicables. Conserva los estados y contratos específicos de esta skill y las convenciones del repositorio de destino.

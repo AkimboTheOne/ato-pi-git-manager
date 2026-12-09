@@ -17,3 +17,7 @@ Comprueba si la base indicada del proyecto ya está dentro de un repositorio Git
 6. Verifica con `git -C "<ruta>" rev-parse --show-toplevel` y `git -C "<ruta>" status --short --branch`; informa la ruta, la rama observada y que el repositorio todavía no tiene commit inicial, si corresponde.
 
 Si Git no está disponible, la ruta es ambigua o la inicialización falla, detente e informa el motivo. No borres ni repares metadatos `.git` existentes; solicita indicación antes de intervenir un repositorio dañado.
+
+## Formato de entrega
+
+Al finalizar, sigue la [referencia común de salidas](../../references/formato-salidas.md) para presentar el resultado, la evidencia, los vínculos y los pendientes aplicables. Conserva los estados y contratos específicos de esta skill y las convenciones del repositorio de destino.

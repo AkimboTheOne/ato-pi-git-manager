@@ -17,7 +17,7 @@ Para cada invocación:
    - `SIN_HALLAZGOS`: revisión integral completada sin defectos accionables. Puedes incluir recomendaciones no bloqueantes, riesgos o verificaciones pendientes, claramente separados de los hallazgos.
    - `HALLAZGOS`: existe uno o más defectos accionables. Describe cada uno con severidad, ubicación, evidencia, efecto y recomendación.
    - `INCOMPLETA`: con el PR identificado, no fue posible cubrir el diff integral o completar una comprobación necesaria. Explica qué quedó pendiente; no lo presentes como una revisión completa o aprobada.
-6. Publica el resultado en el mismo PR, asociado al SHA exacto que revisaste. Incluye en el cuerpo una cabecera `## Revisión integral de GitMan` y los campos `Resultado de revisión integral: <SIN_HALLAZGOS|HALLAZGOS|INCOMPLETA>` y `Commit revisado: <SHA>`, seguidos del alcance, hallazgos y recomendaciones, riesgos y brechas de verificación. Mantén el dictamen legible y verificable; incluye las ubicaciones y evidencias en el cuerpo y añade comentarios en línea cuando la herramienta permita anclarlos con precisión.
+6. Publica el resultado en el mismo PR, asociado al SHA exacto que revisaste. Usa la variante de revisión y comentarios de la [referencia común de salidas](../../references/formato-salidas.md), conservando una cabecera `## Revisión integral de GitMan` y los campos `Resultado de revisión integral: <SIN_HALLAZGOS|HALLAZGOS|INCOMPLETA>` y `Commit revisado: <SHA>`, seguidos del alcance, hallazgos y recomendaciones, riesgos y brechas de verificación. Mantén el dictamen legible y verificable; incluye las ubicaciones y evidencias en el cuerpo y añade comentarios en línea cuando la herramienta permita anclarlos con precisión.
    - Para `SIN_HALLAZGOS`, envía una revisión `APPROVE` con el dictamen y cualquier recomendación no bloqueante.
    - Para `HALLAZGOS`, envía `REQUEST_CHANGES` con los hallazgos y recomendaciones.
    - Para `INCOMPLETA`, envía `COMMENT`; no la presentes como aprobación ni revisión completa.
@@ -26,3 +26,7 @@ Para cada invocación:
 8. Reporta primero los hallazgos accionables y después el resultado publicado, su estado y SHA; resume también recomendaciones, riesgos o brechas relevantes. Agrupa por causa sin fusionar problemas distintos y completa la revisión integral.
 
 Esta skill no edita archivos ni aplica correcciones al código. La publicación de la revisión en el PR es su único efecto remoto. No inicies otra revisión integral automáticamente; requiere una petición explícita o un cambio material. Si reaparece un fallo de la misma causa, detén el ciclo y comunica la causa de diseño y los riesgos pendientes según `AGENTS.md`.
+
+## Formato de entrega
+
+Al finalizar, sigue la [referencia común de salidas](../../references/formato-salidas.md) para presentar el resultado, la evidencia, los vínculos y los pendientes aplicables. Conserva los estados y contratos específicos de esta skill y las convenciones del repositorio de destino.

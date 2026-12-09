@@ -49,3 +49,7 @@ Parte de la versión autoritativa y aplica las reglas SemVer correspondientes: a
 4. Si una skill superior prepara un PR y la política requiere bump, actualiza solo la fuente autoritativa y los artefactos sincronizados y revisa el diff resultante. Si solo se solicitó análisis o validación, informa la propuesta sin editar.
 
 Esta skill no crea commits ni tags, no hace push ni publica releases. La creación de PRs y la publicación siguen bajo las skills y autorizaciones correspondientes.
+
+## Formato de entrega
+
+Al finalizar, sigue la [referencia común de salidas](../../references/formato-salidas.md) para presentar el resultado, la evidencia, los vínculos y los pendientes aplicables. Conserva los estados y contratos específicos de esta skill y las convenciones del repositorio de destino.

@@ -16,6 +16,8 @@ La marca ATO aparece solo como autoría técnica; GitMan es el nombre visible de
 
 ## Skills
 
+Las entregas finales de las skills siguen el [formato común de salidas](references/formato-salidas.md), con variantes breves por producto y respetando las convenciones del repositorio de destino.
+
 Los nombres visibles incluyen fases orientativas: `00` información y flujos generales, `10` inicialización, `20` rama, `30` commit, `40` SemVer y preparación de PR, `50` revisiones y hallazgos, `60` merge, `70` coordinación post-merge, `80` publicación del release y `90` limpieza y sincronización post-merge. Las decenas reservan espacio para subtareas; un número compartido agrupa capacidades relacionadas. La coordinación puede delegar en la publicación, sin exigir invocar ambas por separado. Una corrección puede volver a una fase anterior y después retomar el flujo; la numeración no obliga a ejecutar todas las fases ni a repetir las ya acreditadas. Ante una fase recomendada pendiente, el agente informa el estado y los riesgos y decide según el objetivo y los permisos recibidos; consulta si no puede decidir o si se requiere aprobación. Los requisitos del repositorio y las protecciones del proveedor siguen vigentes.
 
 - `ato-git-info`: punto de entrada para inferir la intención y enrutar a una skill; también enumera las capacidades del plugin.

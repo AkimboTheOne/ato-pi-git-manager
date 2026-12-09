@@ -17,3 +17,7 @@ Prepara un commit local de los cambios solicitados o que una skill de flujo supe
 5. Crea el commit local con `git commit -m "ASUNTO"`; si se propuso un cuerpo, añade otro `-m "CUERPO"`. Después verifica con `git status --short --branch` y `git log -1 --oneline`; informa el hash y el mensaje resultantes.
 
 No hagas push, no crees ni cambies tags, no uses `--amend`, no reescribas historial y no confirmes cambios staged preexistentes que no hayan sido incluidos en el alcance aprobado. No uses `$github`: esta skill solo crea commits en el repositorio local. Si falla un hook o `git commit`, conserva el estado y comunica el error sin repetir ni saltar verificaciones automáticamente.
+
+## Formato de entrega
+
+Al finalizar, sigue la [referencia común de salidas](../../references/formato-salidas.md) para presentar el resultado, la evidencia, los vínculos y los pendientes aplicables. Conserva los estados y contratos específicos de esta skill y las convenciones del repositorio de destino.

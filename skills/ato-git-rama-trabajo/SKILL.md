@@ -33,3 +33,7 @@ Prepara una rama de trabajo antes de continuar cambios en el repositorio. Identi
 Si el nombre ya existe, hay cambios que `git switch` no puede conservar, el repositorio está en estado ambiguo o el comando falla, detente e informa el estado. No borres ni muevas cambios para reintentar. Si el repositorio no tiene commits todavía, conserva la rama inicial sin commits como base y crea la rama desde ese estado cuando la intención de crearla sea clara; deja claro que no hay un ancestro commit.
 
 No cambies de rama con cambios locales ajenos al objetivo sin aprobación. No uses `$github`: esta acción solo modifica refs y contexto local de Git.
+
+## Formato de entrega
+
+Al finalizar, sigue la [referencia común de salidas](../../references/formato-salidas.md) para presentar el resultado, la evidencia, los vínculos y los pendientes aplicables. Conserva los estados y contratos específicos de esta skill y las convenciones del repositorio de destino.
