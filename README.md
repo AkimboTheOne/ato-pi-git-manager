@@ -26,6 +26,7 @@ Los nombres visibles incluyen fases orientativas: `00` información y flujos gen
 - `ato-git-init`: valida si la base del proyecto ya pertenece a un repositorio Git e inicializa uno local si falta.
 - `ato-git-workflows`: flujos habituales de Git, `gh` y GitHub.
 - `ato-git-pr-preparacion`: preparación y publicación de pull requests.
+- `ato-git-changelog`: registra o actualiza los cambios asociados a cada pull request.
 - `ato-git-pr-merge`: integración de un pull request considerando el dictamen disponible y las aprobaciones requeridas.
 - `ato-git-release-publicacion`: preparación y publicación de releases.
 - `ato-git-release-post-merge`: coordina la publicación de un cambio integrado sin cambiar la rama activa.

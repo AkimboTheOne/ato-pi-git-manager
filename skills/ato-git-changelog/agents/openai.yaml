@@ -1,0 +1,5 @@
+interface:
+  display_name: "GitMan: 42 registrar changelog"
+  short_description: "Registra cambios de cada pull request."
+policy:
+  allow_implicit_invocation: true
